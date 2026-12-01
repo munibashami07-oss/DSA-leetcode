@@ -40,8 +40,7 @@ void preorder(Node* root) {
 void inorder(Node* root) {
     if (root == NULL)
         return;
-
-    inorder(root->left);
+inorder(root->left);
     visit(root);
     inorder(root->right);}
 void postorder(Node* root) {
