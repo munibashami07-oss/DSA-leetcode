@@ -27,42 +27,35 @@ public:
         front = 0;
         rear = 0;
     }
-
     bool isEmpty() {
         return front == rear;
     }
-
-    void enqueue(Node* node) {
+void enqueue(Node* node) {
         if (rear < 100) {
             arr[rear] = node;
             rear++;
-        }
-    }
-
+        }}
     Node* dequeue() {
         if (isEmpty())
             return NULL;
 
         Node* temp = arr[front];
         front++;
-
         return temp;
     }
-
-    int size() {
+       int size() {
         return rear - front;
     }
 };
 
-void BFS(Node* root) {
+void BFS(Node* rt) {
 
-    if (root == NULL)
+    if (rt == NULL)
         return;
 
     Queue q;
 
-    q.enqueue(root);
-
+    q.enqueue(rt);
     int count = 0;
     int level = 1;
 
@@ -89,12 +82,12 @@ void BFS(Node* root) {
 
 int main() {
 
-    Node* root = new Node('A');
-    root->left = new Node('B');
-    root->right = new Node('E');
-    root->left->left = new Node('C');
-    root->left->right = new Node('D');
-    root->right->left = new Node('F');
-    BFS(root);
+    Node* rt = new Node('A');
+    rt->left = new Node('B');
+    rt->right = new Node('E');
+    rt->left->left = new Node('C');
+    rt->left->right = new Node('D');
+    rt->right->left = new Node('F');
+    BFS(rt);
     return 0;
 }
