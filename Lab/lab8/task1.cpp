@@ -65,7 +65,7 @@ int main() {
     int choice;
 
     do {
-        cout << "1. Recursive Preorder Traversal\n";
+        cout << "\n1. Recursive Preorder Traversal\n";
 cout << "2. Recursive Inorder Traversal\n";
  cout << "3. Recursive Postorder Traversal\n";
 cout << "4. Exit\n";
@@ -76,15 +76,18 @@ cout << "4. Exit\n";
         switch (choice) {
 case 1:cout <<YELLOW<< "\npreorder traversal: ";
     preorder(root);
+    cout<<RESET;
             break;
     case 2:
             cout <<RED<< "\ninorder traversal: ";
             inorder(root);
+                cout<<RESET;
             break;
 
           case 3:
               cout <<GREEN<< "\npostorder traversal: ";
             postorder(root);
+                cout<<RESET;
             break;   case 4:
   cout << "\nexit";
             break;
