@@ -1,3 +1,7 @@
+// 1. Create a binary tree dynamically using pointers
+// 2. Implement BFS traversal using a queue
+// 3. Display nodes level by level from left to right
+// 4. Count total number of nodes and display total count
 #include <iostream>
 using namespace std;
 class Node {
@@ -12,7 +16,6 @@ public:
         right = NULL;
     }
 };
-
 class Queue {
 private:
     Node* arr[100];
@@ -64,50 +67,34 @@ void BFS(Node* root) {
     int level = 1;
 
     while (!q.isEmpty()) {
-
-        int levelSize = q.size();
-
+              int size = q.size();
         cout << "Level " << level << ": ";
-
-        for (int i = 0; i < levelSize; i++) {
-
-            Node* current = q.dequeue();
-
-            cout << current->data << " ";
-
+        for (int i = 0; i < size; i++) {
+            Node* curr = q.dequeue();
+            cout << curr->data << " ";
             count++;
-
-            if (current->left != NULL) {
-                q.enqueue(current->left);
+            if (curr->left != NULL) {
+                q.enqueue(curr->left);
             }
-
-            if (current->right != NULL) {
-                q.enqueue(current->right);
-            }
-        }
+            if (curr->right != NULL) {
+                q.enqueue(curr->right);
+            }        }
 
         cout << endl;
         level++;
     }
 
-    cout << "\nTotal number of nodes: " << count;
+    cout << "\nT.number of nodes: " << count;
 }
 
 int main() {
 
-    // Creating the binary tree
     Node* root = new Node('A');
-
     root->left = new Node('B');
     root->right = new Node('E');
-
     root->left->left = new Node('C');
     root->left->right = new Node('D');
-
     root->right->left = new Node('F');
-
-
     BFS(root);
-
     return 0;
 }
