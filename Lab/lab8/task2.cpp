@@ -1,12 +1,5 @@
-// 1. Create a binary tree dynamically using pointers
-// 2. Implement BFS traversal using a queue
-// 3. Display nodes level by level from left to right
-// 4. Count total number of nodes and display total count
-
 #include <iostream>
-#include <queue>
 using namespace std;
-
 class Node {
 public:
     char data;
@@ -18,93 +11,43 @@ public:
         left = NULL;
         right = NULL;
     }
-    void enqueue(int value) {
-        Node* newNode = new Node(value);
-
-        if (left == nullptr) {
-            left = right = newNode;
-            return;
-        }
-
-        newNode->left = newNode;
-        rear = newNode;
-    }
-
 };
 
-    // Insert at rear
-    void enqueue(int value) {
-        Node* newNode = new Node(value);
+class Queue {
+private:
+    Node* arr[100];
+    int front;
+    int rear;
 
-        if (front == nullptr) {
-            front = rear = newNode;
-            return;
-        }
-
-        rear->next = newNode;
-        rear = newNode;
-    }
-
-    // Remove from front
-    void dequeue() {
-        if (front == nullptr) {
-            cout << "Queue is empty!\n";
-            return;
-        }
-
-        Node* temp = front;
-        cout << "Removed: " << temp->data << endl;
-
-        front = front->next;
-
-        // If queue becomes empty
-        if (front == nullptr) {
-            rear = nullptr;
-        }
-
-        delete temp;
-    }
-
-    // Return front element
-    int peek() {
-        if (front == nullptr) {
-            cout << "Queue is empty!\n";
-            return -1;
-        }
-
-        return front->data;
+public:
+    Queue() {
+        front = 0;
+        rear = 0;
     }
 
     bool isEmpty() {
-        return front == nullptr;
+        return front == rear;
     }
 
-    // Display queue
-    void display() {
-        if (isEmpty()) {
-            cout << "Queue is empty!\n";
-            return;
+    void enqueue(Node* node) {
+        if (rear < 100) {
+            arr[rear] = node;
+            rear++;
         }
-
-        Node* current = front;
-
-        while (current != nullptr) {
-            cout << current->data << " ";
-            current = current->next;
-        }
-
-        cout << endl;
     }
 
-  
-    ~Queue() {
-        while (front != nullptr) {
-            Node* temp = front;
-            front = front->next;
-            delete temp;
-        }
+    Node* dequeue() {
+        if (isEmpty())
+            return NULL;
 
-        rear = nullptr;
+        Node* temp = arr[front];
+        front++;
+
+        return temp;
+    }
+
+    int size() {
+        return rear - front;
     }
 };
 
@@ -113,14 +56,14 @@ void BFS(Node* root) {
     if (root == NULL)
         return;
 
-    queue<Node*> q;
+    Queue q;
 
-    q.push(root);
+    q.enqueue(root);
 
     int count = 0;
     int level = 1;
 
-    while (!q.empty()) {
+    while (!q.isEmpty()) {
 
         int levelSize = q.size();
 
@@ -128,20 +71,18 @@ void BFS(Node* root) {
 
         for (int i = 0; i < levelSize; i++) {
 
-            Node* curr = q.front();
-            q.pop();
+            Node* current = q.dequeue();
 
-            cout << curr->data << " ";
+            cout << current->data << " ";
 
             count++;
 
-            if (curr->left != NULL) {
-                q.push(curr->left);
+            if (current->left != NULL) {
+                q.enqueue(current->left);
             }
 
-            // Insert right child
-            if (curr->right != NULL) {
-                q.push(curr->right);
+            if (current->right != NULL) {
+                q.enqueue(current->right);
             }
         }
 
@@ -149,11 +90,12 @@ void BFS(Node* root) {
         level++;
     }
 
-    cout << "T.number of nodes: " << count;
+    cout << "\nTotal number of nodes: " << count;
 }
 
 int main() {
 
+    // Creating the binary tree
     Node* root = new Node('A');
 
     root->left = new Node('B');
@@ -163,6 +105,8 @@ int main() {
     root->left->right = new Node('D');
 
     root->right->left = new Node('F');
+
+
     BFS(root);
 
     return 0;
