@@ -25,24 +25,20 @@ public:
 void visit(Node* node) {
     cout << node->data << " ";
 }
-
 void preorder(Node* root) {
     if (root == NULL)
         return;
 
     visit(root);
     preorder(root->left);
-    preorder(root->right);
-}
-
+    preorder(root->right);}
 void inorder(Node* root) {
     if (root == NULL)
         return;
 
     inorder(root->left);
     visit(root);
-    inorder(root->right);
-}
+    inorder(root->right);}
 void postorder(Node* root) {
     if (root == NULL)
         return;
@@ -69,33 +65,28 @@ int main() {
     int choice;
 
     do {
-        cout << "preorder Traversal\n";
-        cout << "inorder Traversal\n";
-        cout << "postorder Traversal\n";
-        cout << "exit\n";
+        cout << "1. Recursive Preorder Traversal\n";
+        cout << "2. Recursive Inorder Traversal\n";
+        cout << "3. Recursive Postorder Traversal\n";
+        cout << "4. Exit\n";
 
         cout << "Enter your choice: ";
         cin >> choice;
 
         switch (choice) {
-
-        case 1:
-            cout << "\nPreorder Traversal: ";
-            preorder(root);
+case 1:cout << "\nPreorder Traversal: ";
+    preorder(root);
             break;
-
-        case 2:
+    case 2:
             cout << "\nInorder Traversal: ";
             inorder(root);
             break;
 
-        case 3:
-            cout << "\nPostorder Traversal: ";
+          case 3:
+              cout << "\nPostorder Traversal: ";
             postorder(root);
-            break;
-
-        case 4:
-            cout << "\nProgram terminated.";
+            break;   case 4:
+  cout << "\nProgram terminated.";
             break;
 
         default:
