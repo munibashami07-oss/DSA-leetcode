@@ -72,6 +72,14 @@ cout << "4. Exit\n";
 
         cout << "Enter chice: ";
         cin >> choice;
+
+        if (cin.fail()) {
+    cout << RED << "wrong entry"
+         << RESET << endl;
+    cin.clear();
+    cin.ignore(1000, '\n');
+   continue;
+}
      switch (choice) {
 case 1:cout <<YELLOW<< "\npreorder traversal: ";
     preorder(root);
