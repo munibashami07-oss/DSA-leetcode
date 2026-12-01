@@ -100,7 +100,7 @@ case 1:cout <<YELLOW<< "\npreorder traversal: ";
             break;
 
         default:
-            cout <<RESET<< "\nInvalid";
+            cout <<RESET<< "\ninvalid";
         }
 
     } while (choice != 4);
