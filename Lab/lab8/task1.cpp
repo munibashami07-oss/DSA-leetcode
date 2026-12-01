@@ -1,3 +1,4 @@
+//task
 // . Create a Node class with int data, Node* left, and Node* right.
 // 2. Create a constructor that initializes data and sets left and right to NULL.
 // 3. Manually create the tree shown above using new.
@@ -50,47 +51,42 @@ void postorder(Node* root) {
 
 int main() {
     Node* root = new Node(10);
-
     root->left = new Node(20);
     root->right = new Node(30);
-
     root->left->left = new Node(40);
     root->left->right = new Node(50);
-
     root->right->left = new Node(60);
     root->right->right = new Node(70);
-
     root->left->left->left = new Node(80);
-
     int choice;
 
     do {
         cout << "1. Recursive Preorder Traversal\n";
-        cout << "2. Recursive Inorder Traversal\n";
-        cout << "3. Recursive Postorder Traversal\n";
-        cout << "4. Exit\n";
+cout << "2. Recursive Inorder Traversal\n";
+ cout << "3. Recursive Postorder Traversal\n";
+cout << "4. Exit\n";
 
-        cout << "Enter your choice: ";
+        cout << "Enter chice: ";
         cin >> choice;
 
         switch (choice) {
-case 1:cout << "\nPreorder Traversal: ";
+case 1:cout << "\npreorder traversal: ";
     preorder(root);
             break;
     case 2:
-            cout << "\nInorder Traversal: ";
+            cout << "\ninorder traversal: ";
             inorder(root);
             break;
 
           case 3:
-              cout << "\nPostorder Traversal: ";
+              cout << "\npostorder traversal: ";
             postorder(root);
             break;   case 4:
-  cout << "\nProgram terminated.";
+  cout << "\nexit";
             break;
 
         default:
-            cout << "\nInvalid choice! Try again.";
+            cout << "\nInvalid";
         }
 
     } while (choice != 4);
