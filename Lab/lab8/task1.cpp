@@ -60,7 +60,7 @@ int main() {
     root->left->right = new Node(50);
     root->right->left = new Node(60);
     root->right->right = new Node(70);
-    root->left->left->left = new Node(80);
+    root->left->right->left = new Node(80);
     int choice;
 
     do {
