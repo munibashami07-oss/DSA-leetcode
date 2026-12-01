@@ -72,8 +72,7 @@ cout << "4. Exit\n";
 
         cout << "Enter chice: ";
         cin >> choice;
-
-        switch (choice) {
+     switch (choice) {
 case 1:cout <<YELLOW<< "\npreorder traversal: ";
     preorder(root);
     cout<<RESET;
