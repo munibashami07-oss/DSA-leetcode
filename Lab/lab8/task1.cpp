@@ -12,6 +12,10 @@
 
 #include <iostream>
 using namespace std;
+#define RESET   "\033[0m"
+#define RED     "\033[31m"
+#define GREEN   "\033[32m"
+#define YELLOW  "\033[33m"
 class Node {
 public:
     int data;
@@ -70,23 +74,23 @@ cout << "4. Exit\n";
         cin >> choice;
 
         switch (choice) {
-case 1:cout << "\npreorder traversal: ";
+case 1:cout <<YELLOW<< "\npreorder traversal: ";
     preorder(root);
             break;
     case 2:
-            cout << "\ninorder traversal: ";
+            cout <<RED<< "\ninorder traversal: ";
             inorder(root);
             break;
 
           case 3:
-              cout << "\npostorder traversal: ";
+              cout <<GREEN<< "\npostorder traversal: ";
             postorder(root);
             break;   case 4:
   cout << "\nexit";
             break;
 
         default:
-            cout << "\nInvalid";
+            cout <<RESET<< "\nInvalid";
         }
 
     } while (choice != 4);
