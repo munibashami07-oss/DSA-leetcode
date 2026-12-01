@@ -89,5 +89,4 @@ int main() {
     rt->left->right = new Node('D');
     rt->right->left = new Node('F');
     BFS(rt);
-    return 0;
 }

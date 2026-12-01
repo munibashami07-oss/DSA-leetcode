@@ -103,6 +103,4 @@ case 1:cout <<YELLOW<< "\npreorder traversal: ";
         }
 
     } while (choice != 4);
-
-    return 0;
 }
