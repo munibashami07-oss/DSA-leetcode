@@ -230,7 +230,7 @@ Node* BST::deleteRec(Node* root, int value)
  }
  // Step 3: If value is greater than root->data, delete from right subtree.
   else if (value > root->data){
-   root->right = deleteRec(root->right , root->data)
+   root->right = deleteRec(root->right , root->data);
  }
  // Step 4: Otherwise, current node is the node to delete.
 
