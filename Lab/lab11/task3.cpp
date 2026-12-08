@@ -344,9 +344,7 @@ int a;
     if(ch == a) tree.remove(key);
     else
     {
-        const char* names[] = {"a leaf", "a node with only a left child",
-                               "a node with only a right child", "a node with two children"};
-        cout << "can't delete! " << key << " is not " << 
+    cout << "can't delete! " << key << "is not" << a << "not type " << ch << endl;
     }
     break;
 }
