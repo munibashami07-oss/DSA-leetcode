@@ -319,7 +319,38 @@ int choice, key;
  case 8: cout << "height of tree: " << tree.height() << endl; break;
  case 9: cout << "total nodes: " << tree.countNodes() << endl; break;
  case 10: cout << "leaf nodes: " << tree.countLeaves() << endl; break;
- case 11: cout<<"1. nodes of no child  \n 2. nodes of one child (left)  3. nodes of one child (right) 4. nodes of two child" ; tree.remove(key); break;
+ case 11:
+{int ch;
+cout << "1. leaf (no child)\n2. one child (left)\n3. one child (right)\n4. two children\nenter choice: ";
+    if(!(cin >> ch))
+        break;
+    if(ch< 1 || ch> 4)
+    {cout << "Invalid choice" << endl;break;  }cout << "enter value: ";
+ if(!(cin >> key))
+        break;
+     Node* p = tree.root;
+  while(p != NULL && p->data != key)
+          p = (key < p->data) ? p->left : p->right;
+
+  if(p == NULL)    {
+        cout << key << " not found" << endl;
+        break;}
+int a;
+    if(p->left == NULL && p->right == NULL) a = 1;
+    else if(p->right == NULL) a = 2;
+    else if(p->left == NULL)a = 3;
+    else a = 4;
+
+    if(ch == a) tree.remove(key);
+    else
+    {
+        const char* names[] = {"a leaf", "a node with only a left child",
+                               "a node with only a right child", "a node with two children"};
+        cout << "can't delete! " << key << " is not " << names[ch - 1]
+             << ", it is " << names[a - 1] << endl;
+    }
+    break;
+}
  case 0: cout << "exiting" << endl; break;
  default: cout << "invalid choice" << endl;
  }
