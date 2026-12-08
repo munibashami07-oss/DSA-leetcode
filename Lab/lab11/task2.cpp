@@ -1,6 +1,3 @@
-// Students should now combine the previous code blocks into one C++ file. The following main function 
-// creates a BST and tests the implemented operations. Run the program and record your own output in the 
-// observation section.
 #include <iostream>
 #include <iomanip>
 using namespace std;
@@ -32,6 +29,7 @@ private:
  int countNodesRec(Node* root);
  int countLeavesRec(Node* root);
  void destroyTree(Node* root);
+ Node* deleteRec(Node* root, int value);
 public:
  BST();
  ~BST();
@@ -45,6 +43,7 @@ public:
  int height();
  int countNodes();
  int countLeaves();
+ void remove(int value);
 };
 BST::BST()
 {
@@ -213,33 +212,93 @@ int BST::countLeaves()
 {
  return countLeavesRec(root);
 }
+Node* BST::deleteRec(Node* root, int value)
+{
+ if(root == NULL)
+ return NULL;
+ if(value < root->data)
+ root->left = deleteRec(root->left, value);
+ else if(value > root->data)
+ root->right = deleteRec(root->right, value);
+ else
+ {
+ // Case 1 (no child) and Case 2 (only right child)
+ if(root->left == NULL)
+ {
+ Node* child = root->right;
+ delete root;
+ return child;
+ }
+ // Case 2 (only left child)
+ if(root->right == NULL)
+ {
+ Node* child = root->left;
+ delete root;
+ return child;
+ }
+ // Case 3: two children, use inorder successor
+ Node* succ = findMin(root->right);
+ root->data = succ->data;
+ root->right = deleteRec(root->right, succ->data);
+ }
+ return root;
+}
+void BST::remove(int value)
+{
+ Node* current = root;
+ while(current != NULL && current->data != value)
+ current = (value < current->data) ? current->left : current->right;
+ if(current == NULL)
+ {
+ cout << value << " not found in BST" << endl;
+ return;
+ }
+ if(current->left == NULL && current->right == NULL)
+ cout << "Case: node with no child" << endl;
+ else if(current->left == NULL || current->right == NULL)
+ cout << "Case: node with one child" << endl;
+ else
+ cout << "Case: node with two children, inorder successor = "
+      << findMin(current->right)->data << endl;
+ root = deleteRec(root, value);
+ cout << value << " deleted" << endl;
+}
 int main()
 {
  BST tree;
- tree.insert(50);
- tree.insert(30);
- tree.insert(70);
- tree.insert(20);
- tree.insert(40);
- tree.insert(60);
- tree.insert(80);
- cout << "Inorder traversal: ";
- tree.inorder();
- cout << "Preorder traversal: ";
- tree.preorder();
- cout << "Postorder traversal: ";
- tree.postorder();
- tree.minimum();
- tree.maximum();
- cout << "Height of tree: " << tree.height() << endl;
- cout << "Total nodes: " << tree.countNodes() << endl;
- cout << "Leaf nodes: " << tree.countLeaves() << endl;
- int key;
- cout << "Enter value to search: ";
- cin >> key;
- if(tree.search(key))
- cout << key << " found in BST" << endl;
- else
- cout << key << " not found in BST" << endl;
+ int values[] = {50, 30, 70, 20, 40, 60, 80};
+ for(int i = 0; i < 7; i++)
+ tree.insert(values[i]);
+ int choice, key;
+ do
+ {
+ cout << "\n1. Insert\n2. Search\n3. Inorder\n4. Preorder\n5. Postorder\n"
+      << "6. Minimum\n7. Maximum\n8. Height\n9. Count nodes\n10. Count leaves\n"
+      << "11. Delete\n0. Exit\nEnter choice: ";
+ if(!(cin >> choice))
+ break;
+ if(choice == 1 || choice == 2 || choice == 11)
+ {
+ cout << "Enter value: ";
+ if(!(cin >> key))
+ break;
+ }
+ switch(choice)
+ {
+ case 1: tree.insert(key); break;
+ case 2: cout << key << (tree.search(key) ? " found" : " not found") << " in BST" << endl; break;
+ case 3: tree.inorder(); break;
+ case 4: tree.preorder(); break;
+ case 5: tree.postorder(); break;
+ case 6: tree.minimum(); break;
+ case 7: tree.maximum(); break;
+ case 8: cout << "Height of tree: " << tree.height() << endl; break;
+ case 9: cout << "Total nodes: " << tree.countNodes() << endl; break;
+ case 10: cout << "Leaf nodes: " << tree.countLeaves() << endl; break;
+ case 11: tree.remove(key); break;
+ case 0: cout << "Exiting" << endl; break;
+ default: cout << "Invalid choice" << endl;
+ }
+ } while(choice != 0);
  return 0;
 }
