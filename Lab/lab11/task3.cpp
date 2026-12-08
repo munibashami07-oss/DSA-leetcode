@@ -346,8 +346,7 @@ int a;
     {
         const char* names[] = {"a leaf", "a node with only a left child",
                                "a node with only a right child", "a node with two children"};
-        cout << "can't delete! " << key << " is not " << names[ch - 1]
-             << ", it is " << names[a - 1] << endl;
+        cout << "can't delete! " << key << " is not " << 
     }
     break;
 }
