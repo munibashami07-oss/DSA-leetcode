@@ -319,7 +319,7 @@ int choice, key;
  case 8: cout << "Height of tree: " << tree.height() << endl; break;
  case 9: cout << "Total nodes: " << tree.countNodes() << endl; break;
  case 10: cout << "Leaf nodes: " << tree.countLeaves() << endl; break;
- case 11: tree.remove(key); break;
+ case 11: cout<<"1. nodes of no child  \n 2. nodes of one child (left)  3. nodes of one child (right) 4. nodes of two child" ; tree.remove(key); break;
  case 0: cout << "Exiting" << endl; break;
  default: cout << "Invalid choice" << endl;
  }
