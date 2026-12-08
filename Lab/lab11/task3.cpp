@@ -239,7 +239,7 @@ else{
 if (root->left == NULL && root->right ==NULL) {
             Node* temp = root;  
             delete root;
-            return temp;} 
+            return NULL;} 
 //CASE2 , no left 
 if (root->left == NULL) {
             Node* temp = root->right;  
@@ -301,7 +301,7 @@ int choice, key;
  cout << "\n1. insert \n2. search \n3. inorder\n4. preorder\n5. postorder\n6. minimum\n7. maximum\n8. height\n9. count nodes\n10. count leaves\n 11.delete\n0. exit\nenter choice: ";
  if(!(cin >> choice))
  break;
- if(choice == 1 || choice == 2 || choice == 11)
+ if(choice == 1 || choice == 2 )
  {
  cout << "Enter value: ";
  if(!(cin >> key))
