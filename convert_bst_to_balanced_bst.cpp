@@ -126,13 +126,13 @@ int main() {
    
   tree.root = tree.insert(tree.root, 40);
 
-    cout << "Before balancing (Inorder): ";
-    tree.display(tree.root);
+   
+cout << "\nBefore balancing:\n";
+tree.displayTree(tree.root);
 
-    tree.balanceBST();
+tree.balanceBST();
 
-    cout << "\nAfter balancing (Inorder): ";
-    tree.display(tree.root);
+cout << "\nAfter balancing:\n";
+tree.displayTree(tree.root);
 
-    return 0;
 }
