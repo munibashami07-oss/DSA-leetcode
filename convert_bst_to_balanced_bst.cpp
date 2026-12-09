@@ -92,6 +92,27 @@ public:
 
         display(root->right);
     }
+
+void displayTree(Node* root, int space = 0) {
+    if (root == NULL) {
+        return;
+    }
+
+    space += 5;
+
+    displayTree(root->right, space);
+
+    cout << endl;
+
+    for (int i = 5; i < space; i++) {
+        cout << " ";
+    }
+
+    cout << root->data << endl;
+
+    displayTree(root->left, space);
+}
+
 };
 
 int main() {
