@@ -124,7 +124,25 @@ public:
  // LAB TASK: Complete this function yourself.
  void deleteAtIndex(int index)
  {
- // Function body will be completed in the independent lab task.
+if(isEmpty())
+{
+    cout<< "empty queue"<<endl; 
+    return ; 
+}
+if(index < 0 || index >= size )
+{
+cout<<"invalid"<<endl; return ; 
+}
+heap[index] = heap[size-1];
+size-- ; 
+if (index >= size) {
+    cout<<"deleted"<<endl; return ; }
+
+if (index > 0 && heap[index] > heap[parent(index)]){
+            heapifyUp(index);}
+else{  heapifyDown(index);       }
+
+        cout << "deleted" << endl;
  }
 };
 int main()
