@@ -91,7 +91,7 @@ public:
  }
  return heap[0];
  }
- int extractMax()
+ int extractMin()
  {
  if(isEmpty())
  {
@@ -160,10 +160,10 @@ int main()
  cout << "Priority Queue after insertions:" << endl;
  pq.display();
  cout << "Highest priority value: " << pq.peek() << endl;
- cout << "Extracted value: " << pq.extractMax() << endl;
+ cout << "Extracted value: " << pq.extractMin() << endl;
  cout << "Priority Queue after one extraction:" << endl;
  pq.display();
- cout << "Extracted value: " << pq.extractMax() << endl;
+ cout << "Extracted value: " << pq.extractMin() << endl;
  cout << "Priority Queue after second extraction:" << endl;
  pq.display();
 
