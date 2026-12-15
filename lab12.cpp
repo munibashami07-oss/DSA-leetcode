@@ -39,10 +39,28 @@ private:
  int left = leftChild(index);
  int right = rightChild(index);
  int largest = index;
- if(heap[left] > heap[largest])    // no check: may read dead or out-of-range slots
+ if(heap[left] > heap[largest])    
     largest = left;
-if(heap[right] > heap[largest])   // no check
+if(heap[right] > heap[largest]) 
     largest = right;
+
+//  if(left < size && heap[left] > heap[largest])
+//  {
+//  largest = left;
+//  }
+//  if(right < size && heap[right] > heap[largest])
+//  {
+//  largest = right;
+//  }
+//  if(largest != index)
+//  {
+//  swapValues(heap[index], heap[largest]);
+//  index = largest;
+//  }
+//  else
+//  {
+//  break;
+//  }
  }
  }
 public:
