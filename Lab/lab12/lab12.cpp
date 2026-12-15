@@ -217,8 +217,7 @@ int main()
     cout << "Priority Queue after second extraction:" << endl;
     pq.display();
 
-    // Testing deleteAtIndex
-    cout << "\nDeleting element at index 2:" << endl;
+    cout << "\ndeleting element at index 2:" << endl;
     pq.deleteAtIndex(2);
     pq.display();
 
