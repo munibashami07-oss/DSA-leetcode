@@ -136,8 +136,8 @@ cout<<"invalid"<<endl; return ;
 heap[index] = heap[size-1];
 size-- ; 
 if (index >= size) {
-    cout<<"deleted"<<endl; return ; }
-
+    cout<<"deleted"<<endl;
+}
 if (index > 0 && heap[index] > heap[parent(index)]){
             heapifyUp(index);}
 else{  heapifyDown(index);       }
