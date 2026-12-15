@@ -98,14 +98,14 @@ public:
  cout << "Priority Queue is empty" << endl;
  return -1;
  }
- int maxValue = heap[0];
+ int minValue = heap[0];
  heap[0] = heap[size - 1];
  size--;
  if(size > 0)
  {
  heapifyDown(0);
  }
- return maxValue;
+ return minValue;
  }
  void display()
  {
@@ -138,7 +138,7 @@ size-- ;
 if (index >= size) {
     cout<<"deleted"<<endl; return ; }
 
-if (index > 0 && heap[index] > heap[parent(index)]){
+if (index > 0 && heap[index] < heap[parent(index)]){
             heapifyUp(index);}
 else{  heapifyDown(index);       }
 
