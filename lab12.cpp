@@ -142,8 +142,7 @@ if (index > 0 && heap[index] > heap[parent(index)]){
             heapifyUp(index);}
 else{  heapifyDown(index);       }
 
-        cout << "deleted" << endl;
- }
+        cout << "deleted" << endl;}
 };
 int main()
 {
@@ -169,4 +168,6 @@ int main()
 
 
  pq.deleteAtIndex(2);  
+  cout << "Priority Queue after deletion:" << endl;
+ pq.display();
 }
