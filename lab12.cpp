@@ -166,4 +166,7 @@ int main()
  cout << "Extracted value: " << pq.extractMax() << endl;
  cout << "Priority Queue after second extraction:" << endl;
  pq.display();
+
+
+ pq.deleteAtIndex(2);  
 }
