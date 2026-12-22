@@ -26,8 +26,7 @@ public:
             newNode->next = head;
             head->prev = newNode;
             head = newNode;
-        }
-    }
+        }}
 
     void insertAtEnd(int value) {
         Node* newNode = new Node(value);
