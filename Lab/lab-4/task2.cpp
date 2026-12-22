@@ -7,10 +7,7 @@ class Node{
     Node * next ;
     Node ( int value){
         data = value ; 
-        next = nullptr;
-    }
-
-};
+        next = nullptr;}};
 int count (Node *& head){
 int count  = 1;
 Node * current = head ; 
