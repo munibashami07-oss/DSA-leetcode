@@ -42,5 +42,6 @@ cout<<n1->data<<"->"<<n1->next->data<<"->"<<n1->next->next->data<<"->"<<n1->next
 cout<<"Enter the element u want to search : "<<endl;
 int search ;
 cin>>search ; 
+
     return 0;
 }
